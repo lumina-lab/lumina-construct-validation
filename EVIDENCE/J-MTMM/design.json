@@ -1,0 +1,80 @@
+{
+  "test_id": "J-MTMM",
+  "family": "J (conjunta)",
+  "n_channels": 8,
+  "fs": 200.0,
+  "f0": 10.0,
+  "manips": [
+    "perturb_r",
+    "perturb_xi",
+    "perturb_cx",
+    "perturb_tau"
+  ],
+  "metrics": [
+    "r",
+    "xi",
+    "cx",
+    "tau"
+  ],
+  "target": {
+    "perturb_r": "r",
+    "perturb_xi": "xi",
+    "perturb_cx": "cx",
+    "perturb_tau": "tau"
+  },
+  "structural_cells": [
+    [
+      "perturb_r",
+      "tau"
+    ],
+    [
+      "perturb_xi",
+      "tau"
+    ]
+  ],
+  "levels": {
+    "perturb_r": [
+      0.0,
+      0.25,
+      0.5,
+      0.9,
+      1.5
+    ],
+    "perturb_xi": [
+      0,
+      20,
+      40,
+      60,
+      90
+    ],
+    "perturb_cx": [
+      3.3,
+      3.6,
+      3.8,
+      3.95,
+      4.0
+    ],
+    "perturb_tau": [
+      0.0,
+      0.3,
+      0.7,
+      1.2,
+      2.0
+    ]
+  },
+  "base_seed": 20240607,
+  "seed_rule": "cell_seed = SeedSequence([base_seed, manip_idx, rep]).generate_state(1)[0]",
+  "ground_truth": "substrato com\u00fan perturbado en 4 constructos aislados; matriz 4\u00d74 de especificidad",
+  "measurement": "r=compute_icr\u2218extract_phases; \u03be=compute_xi(\u03c6,\u03c6_ref nivel0); cx=media SampEn; \u03c4_m=compute_tau_membrane(energy_ratio=1.0 fijo)",
+  "preregistered_criteria": {
+    "diagonal": "Cada m\u00e9trica responde con fuerza a su propio constructo: |\u03c1| diagonal > 0.5.",
+    "off_diagonal_discriminante": "Sin respuesta cruzada espuria: |\u03c1| off-diagonal < 0.2 con IC bootstrap que incluye 0 (excluyendo las celdas estructurales).",
+    "estructurales": "\u03c4_m\u2190r y \u03c4_m\u2190\u03be (celdas perturb_r\u2192tau, perturb_xi\u2192tau) se reportan aparte por ser acoplamientos de dise\u00f1o (C1 lee la volatilidad de r; C4 lee \u03be).",
+    "H_MTMM_1": "\u03bd\u22a5r: las celdas cruzadas r\u2194complejidad (perturb_r\u2192cx y perturb_cx\u2192r) \u2248 0.",
+    "indice_especificidad": "media(diagonal)/media(off-diagonal discriminante), con IC bootstrap.",
+    "nota": "Cualquier off-diagonal discriminante con |\u03c1|\u22650.2 e IC que excluye 0 se documenta como hallazgo F2 (acoplamiento real entre m\u00e9tricas), no se fuerza a cero."
+  },
+  "tier": "standard",
+  "T": 1600,
+  "M": 30
+}

@@ -1,0 +1,294 @@
+{
+  "test_id": "J-SURROGATE",
+  "timestamp_utc": "2026-07-02T14:25:38.312947Z",
+  "environment": {
+    "python": "3.13.7",
+    "platform": "macOS-15.7.7-x86_64-i386-64bit-Mach-O",
+    "packages": [
+      "matplotlib==3.10.6",
+      "numpy==1.26.4",
+      "pydantic==2.10.0",
+      "scipy==1.17.0"
+    ]
+  },
+  "freeze": {
+    "expected": "5722c01605282ea32834bf5055aa25cb74fea29680da26b61b60e7456c10cbcf",
+    "recomputed": "5722c01605282ea32834bf5055aa25cb74fea29680da26b61b60e7456c10cbcf",
+    "match": true,
+    "n_files": 27
+  },
+  "seeds": {
+    "base_seed": 20240609,
+    "rule": "seed = SeedSequence([base_seed, family_idx, rep]).generate_state(1)[0]"
+  },
+  "ground_truth": "nulo lineal (sin no-linealidad) vs estructurado (no-lineal/fase). IAAFT preserva espectro+amplitudes por construcci\u00f3n (verificado por or\u00e1culo).",
+  "baseline": "ensamble surrogate IAAFT (uni/multi por m\u00e9trica)",
+  "results": {
+    "oracle": {
+      "spectrum_corr_multi_min": 0.9999999999999998,
+      "spectrum_corr_uni_min": 0.9993765548335745,
+      "crossspec_dcoh_multi_max": 5.551115123125783e-16,
+      "amp_absdiff_uni_max": 0.0
+    },
+    "oracle_ok": true,
+    "fpr": {
+      "r": {
+        "lin_indep": {
+          "rate": 0.04,
+          "k": 20,
+          "n": 500,
+          "ci": [
+            0.026040593951356387,
+            0.06097405509707471
+          ]
+        },
+        "lin_coupled": {
+          "rate": 0.05,
+          "k": 25,
+          "n": 500,
+          "ci": [
+            0.03409350665098192,
+            0.07276865002683111
+          ]
+        },
+        "pooled": {
+          "rate": 0.045,
+          "k": 45,
+          "n": 1000,
+          "ci": [
+            0.033799334842846314,
+            0.05968314287076907
+          ]
+        }
+      },
+      "xi": {
+        "lin_indep": {
+          "rate": 0.032,
+          "k": 16,
+          "n": 500,
+          "ci": [
+            0.01979134135128301,
+            0.05134530159364255
+          ]
+        },
+        "lin_coupled": {
+          "rate": 0.032,
+          "k": 16,
+          "n": 500,
+          "ci": [
+            0.01979134135128301,
+            0.05134530159364255
+          ]
+        },
+        "pooled": {
+          "rate": 0.032,
+          "k": 32,
+          "n": 1000,
+          "ci": [
+            0.02275696612786701,
+            0.04482501094899452
+          ]
+        }
+      },
+      "nu": {
+        "lin_indep": {
+          "rate": 0.554,
+          "k": 277,
+          "n": 500,
+          "ci": [
+            0.5101821562121956,
+            0.5969943849864668
+          ]
+        },
+        "lin_coupled": {
+          "rate": 0.338,
+          "k": 169,
+          "n": 500,
+          "ci": [
+            0.2979123151908617,
+            0.38055806121315106
+          ]
+        },
+        "pooled": {
+          "rate": 0.446,
+          "k": 446,
+          "n": 1000,
+          "ci": [
+            0.415455910815777,
+            0.4769573942315533
+          ]
+        }
+      },
+      "tau": {
+        "lin_indep": {
+          "rate": 0.036,
+          "k": 18,
+          "n": 500,
+          "ci": [
+            0.022890872735181415,
+            0.05618477326149691
+          ]
+        },
+        "lin_coupled": {
+          "rate": 0.036,
+          "k": 18,
+          "n": 500,
+          "ci": [
+            0.022890872735181415,
+            0.05618477326149691
+          ]
+        },
+        "pooled": {
+          "rate": 0.036,
+          "k": 36,
+          "n": 1000,
+          "ci": [
+            0.026115418024352906,
+            0.0494359438638175
+          ]
+        }
+      }
+    },
+    "power": {
+      "r": {
+        "kuramoto": {
+          "rate": 0.33,
+          "k": 66,
+          "n": 200,
+          "ci": [
+            0.26857320614303315,
+            0.3978344358691961
+          ]
+        },
+        "logistic": {
+          "rate": 1.0,
+          "k": 200,
+          "n": 200,
+          "ci": [
+            0.9811539940816791,
+            1.0
+          ]
+        },
+        "csd": {
+          "rate": 0.06,
+          "k": 12,
+          "n": 200,
+          "ci": [
+            0.0346518499012715,
+            0.10193263530685089
+          ]
+        }
+      },
+      "xi": {
+        "kuramoto": {
+          "rate": 0.01,
+          "k": 2,
+          "n": 200,
+          "ci": [
+            0.0027466006037749346,
+            0.03572248519617954
+          ]
+        },
+        "logistic": {
+          "rate": 0.065,
+          "k": 13,
+          "n": 200,
+          "ci": [
+            0.03837598764975976,
+            0.10802003749917945
+          ]
+        },
+        "csd": {
+          "rate": 0.015,
+          "k": 3,
+          "n": 200,
+          "ci": [
+            0.005114145184492387,
+            0.043166480556278884
+          ]
+        }
+      },
+      "nu": {
+        "kuramoto": {
+          "rate": 1.0,
+          "k": 200,
+          "n": 200,
+          "ci": [
+            0.9811539940816791,
+            1.0
+          ]
+        },
+        "logistic": {
+          "rate": 1.0,
+          "k": 200,
+          "n": 200,
+          "ci": [
+            0.9811539940816791,
+            1.0
+          ]
+        },
+        "csd": {
+          "rate": 1.0,
+          "k": 200,
+          "n": 200,
+          "ci": [
+            0.9811539940816791,
+            1.0
+          ]
+        }
+      },
+      "tau": {
+        "kuramoto": {
+          "rate": 0.055,
+          "k": 11,
+          "n": 200,
+          "ci": [
+            0.030985020801370097,
+            0.0957879244659355
+          ]
+        },
+        "logistic": {
+          "rate": 0.045,
+          "k": 9,
+          "n": 200,
+          "ci": [
+            0.023852271724704166,
+            0.08329759366096785
+          ]
+        },
+        "csd": {
+          "rate": 0.005,
+          "k": 1,
+          "n": 200,
+          "ci": [
+            0.0008831459893662054,
+            0.02777439986977148
+          ]
+        }
+      }
+    },
+    "fpr_controlled": {
+      "r": true,
+      "xi": true,
+      "nu": false,
+      "tau": true
+    },
+    "characterization": {
+      "r_power_kuramoto_multinull": 0.33,
+      "note_r": "r/\u03be/\u03c4_m bajo el nulo MULTIVARIADO (preserva espectro cruzado): potencia baja ESPERADA = su estructura es lineal-espectral (auto y cruzada). No es fallo; confirma el l\u00edmite del protocolo (r requiere surrogate distinto) y que la sincron\u00eda de Kuramoto vive en el espectro cruzado lineal.",
+      "tau_power_csd": 0.005,
+      "note_tau": "\u03c4_m: potencia baja consistente con F2-001/002/003 (ciego al AR1, magnitud baja, ruidoso por trayectoria).",
+      "nu_logistic_power": 1.0
+    },
+    "criteria": {
+      "c1_fpr_controlado_todas": false,
+      "c2_potencia_nu_logistic>=0.80": true,
+      "oracle_ok": true
+    }
+  },
+  "verdict": "FAIL (FPR descontrolado en nulo lineal \u2014 hallazgo grave)",
+  "tier": "standard",
+  "n_surr": 199,
+  "n_null_per_family": 500,
+  "n_struct_per_family": 200
+}

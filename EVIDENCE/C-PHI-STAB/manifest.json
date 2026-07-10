@@ -1,0 +1,105 @@
+{
+  "test_id": "C-PHI-STAB",
+  "timestamp_utc": "2026-06-30T23:11:14.550359Z",
+  "environment": {
+    "python": "3.13.7",
+    "platform": "macOS-15.7.7-x86_64-i386-64bit-Mach-O",
+    "packages": [
+      "matplotlib==3.10.6",
+      "numpy==1.26.4",
+      "pydantic==2.10.0",
+      "scipy==1.17.0"
+    ]
+  },
+  "freeze": {
+    "expected": "5722c01605282ea32834bf5055aa25cb74fea29680da26b61b60e7456c10cbcf",
+    "recomputed": "5722c01605282ea32834bf5055aa25cb74fea29680da26b61b60e7456c10cbcf",
+    "match": true,
+    "n_files": 27
+  },
+  "seeds": {
+    "base_seed": 20240605,
+    "rule": "SeedSequence([base_seed, cond_idx, noise_idx, rep]).generate_state(1)[0]"
+  },
+  "ground_truth": "eje dominante con estabilidad conocida: estable / deriva(\u03b8) / switch(90\u00b0)",
+  "baseline": "\u00e1ngulo \u03b8 impuesto; predicci\u00f3n sin ruido de \u03a6-stability(\u03b8); PCA numpy por segmento (or\u00e1culo)",
+  "results": {
+    "criteria": {
+      "C1_estable_>=0.95_SNRalto": {
+        "value": {
+          "mean": 0.9995296834175187,
+          "median": 0.999533074475317,
+          "p5": 0.9993581965676203
+        },
+        "pass": true
+      },
+      "C2_monotonia_theta_kendall<=-0.9": {
+        "value": {
+          "kendall_tau": -0.9999999999999999,
+          "phi_por_theta": {
+            "0": 0.99953154741329,
+            "15": 0.9966539066428604,
+            "30": 0.9881632504199647,
+            "45": 0.9739540985239304,
+            "60": 0.9545548647205757,
+            "90": 0.8990744878211635
+          }
+        },
+        "pass": true
+      },
+      "C3_estable_vs_switch_disjuntas": {
+        "value": {
+          "p5_stable": 0.9993581965676203,
+          "p95_switch": 0.689301002465992,
+          "margin": 0.31005719410162824
+        },
+        "pass": true
+      },
+      "C4_oraculo_diferencial_<1e-6": {
+        "value": 0.0,
+        "pass": true
+      },
+      "C5_caracterizacion": {
+        "value": {
+          "phi_clean_por_theta": {
+            "0": 1.0,
+            "15": 0.9971444412822907,
+            "30": 0.9886005538359354,
+            "45": 0.9744292839964872,
+            "60": 0.955006262026177,
+            "90": 0.8996783148809395
+          },
+          "sct_breakeven": {
+            "R=10": {
+              "phi_star": 1.0,
+              "theta_cross_deg": 0.0
+            },
+            "R=15": {
+              "phi_star": 0.8333333333333334,
+              "theta_cross_deg": null
+            },
+            "R=20": {
+              "phi_star": 0.6666666666666666,
+              "theta_cross_deg": null
+            },
+            "R=25": {
+              "phi_star": 0.5,
+              "theta_cross_deg": null
+            }
+          }
+        },
+        "pass": null,
+        "note": "caracterizaci\u00f3n (sin compuerta)"
+      }
+    }
+  },
+  "verdict": "PASS",
+  "preregistered_criteria": {
+    "C1": "\u03a6-stability >= 0.95 en el brazo estable a SNR alto (ruido m\u00ednimo).",
+    "C2": "Decrece mon\u00f3tona con \u03b8 en el brazo deriva (Kendall \u03c4(\u03b8, \u03a6-stability) <= -0.9) a SNR alto.",
+    "C3": "Estable vs switch(90\u00b0) con distribuciones disjuntas: P5(estable) > P95(switch) a SNR alto.",
+    "C4": "Or\u00e1culo diferencial: max |\u03a6-stability_LUMINA - \u03a6-stability_numpy| < 1e-6 (todas las condiciones).",
+    "C5": "Caracterizaci\u00f3n (sin compuerta): \u03a6-stability(\u03b8) vs predicci\u00f3n sin ruido; \u03b8 a partir del cual el aporte de 30 pts arrastrar\u00eda el SCT bajo 40.",
+    "escalation_rule": "Si en est\u00e1ndar el margen P5(estable)-P95(switch) es marginal o alg\u00fan criterio queda al l\u00edmite, se re-corre --full (M=500) como oficial."
+  }
+}

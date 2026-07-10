@@ -1,0 +1,42 @@
+{
+  "test_id": "C-SCT",
+  "family": "C (capa de calibraci\u00f3n)",
+  "n_channels": 8,
+  "fs": 1.0,
+  "f0": 0.01,
+  "domains": [
+    "compatible",
+    "deg_phi",
+    "deg_r",
+    "deg_snr",
+    "deg_stat",
+    "severe"
+  ],
+  "target": {
+    "deg_phi": "phi",
+    "deg_r": "r",
+    "deg_snr": "snr",
+    "deg_stat": "stat"
+  },
+  "abort_threshold": 40.0,
+  "component_ceiling": {
+    "phi": 30.0,
+    "r": 25.0,
+    "snr": 25.0,
+    "stat": 20.0
+  },
+  "base_seed": 20240606,
+  "seed_rule": "SeedSequence([base_seed, domain_idx, rep]).generate_state(1)[0]",
+  "ground_truth": "6 dominios de compatibilidad conocida (compatible + 4 degradaciones espec\u00edficas + severo)",
+  "score_under_test": "compute_sct (doc/validator.py): SCT\u2208[0,100], aborta si <40",
+  "preregistered_criteria": {
+    "S1_compatible_pasa": "SCT(compatible) >= 40 con margen amplio (\u2248Excelente >=80) y la compuerta NO aborta ninguna r\u00e9plica compatible (P5(SCT) >= 40).",
+    "S2_especificidad": "Mini-MTMM: en cada brazo de degradaci\u00f3n, la CA\u00cdDA de su componente objetivo (vs compatible) es mayor que la de cualquier componente no-objetivo.",
+    "S3_compuerta_discrimina": "SCT(severo) < 40 (aborta) y SCT(compatible) >= 40 (pasa), con distribuciones disjuntas: P95(severo) < P5(compatible).",
+    "S4_oraculo": "Invariante de suma exacto (\u03a3componentes == SCT, gap < 1e-3) y re-derivaci\u00f3n independiente de \u03a6-stability/SNR/estacionariedad coincide < 1e-6 (esta \u00faltima si statsmodels ausente; si presente, se caracteriza). Predictibilidad de r: caracterizaci\u00f3n.",
+    "S4_caracterizacion": "Desborde inherente SNR\u2192r (un SNR muy bajo arrastra la estimaci\u00f3n de r) se reporta como caracterizaci\u00f3n, no como fallo."
+  },
+  "tier": "standard",
+  "T": 4000,
+  "M": 200
+}

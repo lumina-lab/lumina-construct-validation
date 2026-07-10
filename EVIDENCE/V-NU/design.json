@@ -1,0 +1,28 @@
+{
+  "test_id": "V-NU",
+  "tier": "standard",
+  "arms": [
+    "up",
+    "down",
+    "flat",
+    "nonmono"
+  ],
+  "n_channels": 3,
+  "a_start": 3.2,
+  "a_end": 3.9,
+  "a_flat": 3.7,
+  "base_seed": 20240602,
+  "seed_rule": "SeedSequence([base_seed, arm_idx, noise_idx, rep]).generate_state(1)[0]",
+  "ground_truth": "signo de \u03bd impuesto por la direcci\u00f3n del barrido de 'a' (regular<->ca\u00f3tico)",
+  "noises": [
+    0.0,
+    0.05,
+    0.1
+  ],
+  "M": 120,
+  "M_null": 400,
+  "n_windows": 12,
+  "window_len": 300,
+  "nu_window": 12,
+  "mse_scales": 4
+}

@@ -1,0 +1,57 @@
+{
+  "test_id": "V-NU",
+  "timestamp_utc": "2026-06-30T01:28:40.087530Z",
+  "environment": {
+    "python": "3.13.7",
+    "platform": "macOS-15.7.7-x86_64-i386-64bit-Mach-O",
+    "packages": [
+      "matplotlib==3.10.6",
+      "numpy==1.26.4",
+      "pydantic==2.10.0",
+      "scipy==1.17.0"
+    ]
+  },
+  "freeze": {
+    "expected": "5722c01605282ea32834bf5055aa25cb74fea29680da26b61b60e7456c10cbcf",
+    "recomputed": "5722c01605282ea32834bf5055aa25cb74fea29680da26b61b60e7456c10cbcf",
+    "match": true,
+    "n_files": 27
+  },
+  "seeds": {
+    "base_seed": 20240602,
+    "rule": "SeedSequence([base_seed, arm_idx, noise_idx, rep]).generate_state(1)[0]"
+  },
+  "ground_truth": "signo de \u03bd impuesto por la direcci\u00f3n del barrido de 'a' (regular<->ca\u00f3tico)",
+  "baseline": "pendiente impuesta (true_sign); tendencia de MSE independiente; brazo flat (nulo)",
+  "results": {
+    "criteria": {
+      "C1_sign_hit_>=0.95_noise0": {
+        "value": {
+          "up": 1.0,
+          "down": 1.0
+        },
+        "pass": true
+      },
+      "C2_spearman_rho_>=0.7": {
+        "value": 0.9144301975891156,
+        "p": 2.9357657054260584e-284,
+        "pass": true
+      },
+      "C3_false_trend_<=0.05": {
+        "value": 0.0475,
+        "sd_null": 0.0009417790615625436,
+        "separation_x_sd": 40.358805988444935,
+        "pass": true
+      },
+      "C4_nonmono_frac": {
+        "value": {
+          "pos": 0.5027777777777778,
+          "neg": 0.49722222222222223
+        },
+        "pass": null,
+        "note": "caracterizaci\u00f3n del l\u00edmite (sin gate)"
+      }
+    }
+  },
+  "verdict": "PASS"
+}

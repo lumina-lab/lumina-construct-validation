@@ -1,0 +1,23 @@
+{
+  "test_id": "V-XI",
+  "n_channels": 8,
+  "base_seed": 20240603,
+  "seed_rule": "SeedSequence([base_seed, ratio_idx, noise_idx, rep]).generate_state(1)[0]",
+  "ground_truth": "eje dominante w1 plantado; gap = 1 - sigma2/sigma1",
+  "T": 200,
+  "ratios": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    0.95
+  ],
+  "noises": [
+    0.05,
+    0.1,
+    0.2,
+    0.4
+  ],
+  "M": 200
+}

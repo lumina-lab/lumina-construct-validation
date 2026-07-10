@@ -1,0 +1,130 @@
+{
+  "test_id": "J-MTMM",
+  "timestamp_utc": "2026-07-01T16:02:32.256023Z",
+  "environment": {
+    "python": "3.13.7",
+    "platform": "macOS-15.7.7-x86_64-i386-64bit-Mach-O",
+    "packages": [
+      "matplotlib==3.10.6",
+      "numpy==1.26.4",
+      "pydantic==2.10.0",
+      "scipy==1.17.0"
+    ]
+  },
+  "freeze": {
+    "expected": "5722c01605282ea32834bf5055aa25cb74fea29680da26b61b60e7456c10cbcf",
+    "recomputed": "5722c01605282ea32834bf5055aa25cb74fea29680da26b61b60e7456c10cbcf",
+    "match": true,
+    "n_files": 27
+  },
+  "seeds": {
+    "base_seed": 20240607,
+    "rule": "cell_seed = SeedSequence([base_seed, manip_idx, rep]).generate_state(1)[0]"
+  },
+  "ground_truth": "substrato com\u00fan perturbado en 4 constructos aislados; matriz 4\u00d74 de especificidad",
+  "baseline": "matriz 4\u00d74 booleana debe/no-debe-moverse (identidad en la diagonal)",
+  "results": {
+    "effect_matrix": [
+      [
+        0.9107949595850642,
+        0.8731260853215915,
+        0.0,
+        0.011104600272253951
+      ],
+      [
+        0.0,
+        0.9800952303009229,
+        0.0,
+        0.4573697696211097
+      ],
+      [
+        0.0,
+        0.0,
+        0.8394860068563746,
+        0.0
+      ],
+      [
+        0.8707313037008538,
+        0.0,
+        0.0,
+        0.8145600334226056
+      ]
+    ],
+    "criteria": {
+      "diagonal": {
+        "value": {
+          "min": 0.8145600334226056,
+          "mean": 0.8862340575412418
+        },
+        "pass": true
+      },
+      "off_diagonal_discriminante": {
+        "value": {
+          "max": 0.8731260853215915,
+          "flagged": [
+            {
+              "manip": "perturb_r",
+              "metric": "xi",
+              "rho": -0.8731260853215915,
+              "abs_rho": 0.8731260853215915,
+              "ci": [
+                -0.912197708405526,
+                -0.8284666037192348
+              ]
+            },
+            {
+              "manip": "perturb_tau",
+              "metric": "r",
+              "rho": -0.8707313037008538,
+              "abs_rho": 0.8707313037008538,
+              "ci": [
+                -0.9013828018397525,
+                -0.8341037731906026
+              ]
+            }
+          ]
+        },
+        "pass": false
+      },
+      "H_MTMM_1": {
+        "value": {
+          "r_to_cx": 0.0,
+          "cx_to_r": 0.0
+        },
+        "pass": true
+      },
+      "structural": {
+        "value": {
+          "perturb_r->tau": {
+            "abs_rho": 0.011104600272253951,
+            "ci": [
+              -0.14526223316219444,
+              0.12434766498868252
+            ]
+          },
+          "perturb_xi->tau": {
+            "abs_rho": 0.4573697696211097,
+            "ci": [
+              0.3291754355246272,
+              0.5704841996942512
+            ]
+          }
+        },
+        "pass": null
+      },
+      "specificity_index": {
+        "value": 5.08203287218365,
+        "pass": null
+      }
+    }
+  },
+  "verdict": "PASS con hallazgos F2",
+  "preregistered_criteria": {
+    "diagonal": "Cada m\u00e9trica responde con fuerza a su propio constructo: |\u03c1| diagonal > 0.5.",
+    "off_diagonal_discriminante": "Sin respuesta cruzada espuria: |\u03c1| off-diagonal < 0.2 con IC bootstrap que incluye 0 (excluyendo las celdas estructurales).",
+    "estructurales": "\u03c4_m\u2190r y \u03c4_m\u2190\u03be (celdas perturb_r\u2192tau, perturb_xi\u2192tau) se reportan aparte por ser acoplamientos de dise\u00f1o (C1 lee la volatilidad de r; C4 lee \u03be).",
+    "H_MTMM_1": "\u03bd\u22a5r: las celdas cruzadas r\u2194complejidad (perturb_r\u2192cx y perturb_cx\u2192r) \u2248 0.",
+    "indice_especificidad": "media(diagonal)/media(off-diagonal discriminante), con IC bootstrap.",
+    "nota": "Cualquier off-diagonal discriminante con |\u03c1|\u22650.2 e IC que excluye 0 se documenta como hallazgo F2 (acoplamiento real entre m\u00e9tricas), no se fuerza a cero."
+  }
+}

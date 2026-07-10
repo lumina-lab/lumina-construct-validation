@@ -1,0 +1,127 @@
+{
+  "test_id": "J-ROC",
+  "timestamp_utc": "2026-07-02T02:19:08.720360Z",
+  "environment": {
+    "python": "3.13.7",
+    "platform": "macOS-15.7.7-x86_64-i386-64bit-Mach-O",
+    "packages": [
+      "matplotlib==3.10.6",
+      "numpy==1.26.4",
+      "pydantic==2.10.0",
+      "scipy==1.17.0"
+    ]
+  },
+  "freeze": {
+    "expected": "5722c01605282ea32834bf5055aa25cb74fea29680da26b61b60e7456c10cbcf",
+    "recomputed": "5722c01605282ea32834bf5055aa25cb74fea29680da26b61b60e7456c10cbcf",
+    "match": true,
+    "n_files": 27
+  },
+  "seeds": {
+    "base_seed": 20240607,
+    "rule": "traj_seed = SeedSequence([base_seed, arm_idx, rep]).generate_state(1)[0]"
+  },
+  "ground_truth": "transici\u00f3n CSD (saddle-node) s\u00ed/no + instante del tip; 4 brazos por construcci\u00f3n",
+  "baseline": "EWS cl\u00e1sico var+AR1",
+  "results": {
+    "auc": {
+      "r(\u2212slope)": 0.8873,
+      "\u03c4_m(slope)": 0.7511,
+      "\u03be(\u2212slope)": 0.9015666666666666,
+      "cx(slope)": 0.5066,
+      "EWS_var(slope)": 0.8770333333333333,
+      "EWS_ar1(slope)": 0.5622666666666667,
+      "ENSAMBLE_LUMINA": 0.7937333333333333,
+      "EWS_CLASICO": 0.7312
+    },
+    "auc_ci": {
+      "r(\u2212slope)": [
+        0.8426983333333333,
+        0.9283091666666666
+      ],
+      "\u03c4_m(slope)": [
+        0.6776633333333333,
+        0.8214
+      ],
+      "\u03be(\u2212slope)": [
+        0.8673316666666666,
+        0.9327049999999999
+      ],
+      "cx(slope)": [
+        0.43205916666666666,
+        0.5826408333333333
+      ],
+      "EWS_var(slope)": [
+        0.826125,
+        0.91927
+      ],
+      "EWS_ar1(slope)": [
+        0.5018941666666666,
+        0.6265341666666667
+      ],
+      "ENSAMBLE_LUMINA": [
+        0.7330833333333333,
+        0.8497049999999999
+      ],
+      "EWS_CLASICO": [
+        0.6687566666666667,
+        0.7937683333333333
+      ]
+    },
+    "oracle_absdiff_r_vs_numpy": 1.6600841705653852e-05,
+    "cx_inert": false,
+    "delong": {
+      "auc_ensemble": 0.7937333333333333,
+      "auc_classic": 0.7312,
+      "z": 1.6249133967482083,
+      "p": 0.10418101324985418
+    },
+    "youden": {
+      "threshold": 0.38239790095513615,
+      "sensitivity": 0.64,
+      "specificity": 0.91,
+      "specificity_controls": 0.91,
+      "specificity_by_arm": {
+        "approach_stall": 0.77,
+        "noise_induced": 0.98,
+        "null": 0.98
+      }
+    },
+    "leadtime": {
+      "lumina_med_ci": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "classic_med_ci": [
+        21.0,
+        17.0,
+        23.5
+      ]
+    },
+    "critical_reading": {
+      "best_single": [
+        "\u03be(\u2212slope)",
+        0.9015666666666666
+      ],
+      "singles_beating_classic": [
+        "r(\u2212slope)",
+        "\u03be(\u2212slope)"
+      ],
+      "ensemble_diluted": true,
+      "cx_noninformative": true
+    },
+    "criteria": {
+      "c1_auc_lower_gt_0.5": true,
+      "c2_H-ROC-1": false,
+      "c2_delong": false,
+      "c2_leadtime": false,
+      "c3_specificity_ctrl>=0.8": true
+    }
+  },
+  "verdict": "PASS con hallazgo F2 (ensamble no supera al EWS cl\u00e1sico)",
+  "tier": "standard",
+  "W": 36,
+  "M": 100,
+  "roll_k": 10
+}

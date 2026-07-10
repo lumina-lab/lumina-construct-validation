@@ -1,0 +1,61 @@
+{
+  "test_id": "V-XI",
+  "timestamp_utc": "2026-06-30T03:22:07.471308Z",
+  "environment": {
+    "python": "3.13.7",
+    "platform": "macOS-15.7.7-x86_64-i386-64bit-Mach-O",
+    "packages": [
+      "matplotlib==3.10.6",
+      "numpy==1.26.4",
+      "pydantic==2.10.0",
+      "scipy==1.17.0"
+    ]
+  },
+  "freeze": {
+    "expected": "5722c01605282ea32834bf5055aa25cb74fea29680da26b61b60e7456c10cbcf",
+    "recomputed": "5722c01605282ea32834bf5055aa25cb74fea29680da26b61b60e7456c10cbcf",
+    "match": true,
+    "n_files": 27
+  },
+  "seeds": {
+    "base_seed": 20240603,
+    "rule": "SeedSequence([base_seed, ratio_idx, noise_idx, rep]).generate_state(1)[0]"
+  },
+  "ground_truth": "eje dominante w1 plantado; gap = 1 - sigma2/sigma1",
+  "baseline": "eje verdadero w1; cota de Wedin ||E||/gap; PCA numpy (or\u00e1culo diferencial)",
+  "results": {
+    "criteria": {
+      "C1_angulo_mediano_<10deg_gap_amplio_SNR_alto": {
+        "value": 0.5207866814258005,
+        "pass": true
+      },
+      "C2_fraccion_bajo_Wedin_>=0.90": {
+        "value": 1.0,
+        "ci": [
+          0.9843736780105564,
+          1.0
+        ],
+        "n_informativas": 242,
+        "pass": true
+      },
+      "C3_oraculo_diferencial_~0": {
+        "value": 0.0,
+        "pass": true
+      },
+      "C4_breakdown_gap": {
+        "value": 0.050000000000000044,
+        "deg_por_gap": {
+          "1.00": 4.418477691064048,
+          "0.80": 4.385423966399767,
+          "0.60": 4.495731898285929,
+          "0.40": 5.00166242416182,
+          "0.20": 5.998358138685038,
+          "0.05": 16.146453862015356
+        },
+        "pass": null,
+        "note": "r\u00e9gimen donde \u03be deja de ser v\u00e1lido (caracterizaci\u00f3n)"
+      }
+    }
+  },
+  "verdict": "PASS"
+}

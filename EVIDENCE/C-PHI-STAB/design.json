@@ -1,0 +1,70 @@
+{
+  "test_id": "C-PHI-STAB",
+  "family": "C (capa de calibraci\u00f3n)",
+  "n_channels": 8,
+  "n_segments": 10,
+  "fs": 100.0,
+  "thetas_deg": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    90
+  ],
+  "base_seed": 20240605,
+  "seed_rule": "SeedSequence([base_seed, cond_idx, noise_idx, rep]).generate_state(1)[0]",
+  "ground_truth": "eje dominante con estabilidad conocida: estable / deriva(\u03b8) / switch(90\u00b0)",
+  "score_under_test": "_compute_phi_stability (doc/validator.py) \u2014 aporta 30 pts al SCT",
+  "preregistered_criteria": {
+    "C1": "\u03a6-stability >= 0.95 en el brazo estable a SNR alto (ruido m\u00ednimo).",
+    "C2": "Decrece mon\u00f3tona con \u03b8 en el brazo deriva (Kendall \u03c4(\u03b8, \u03a6-stability) <= -0.9) a SNR alto.",
+    "C3": "Estable vs switch(90\u00b0) con distribuciones disjuntas: P5(estable) > P95(switch) a SNR alto.",
+    "C4": "Or\u00e1culo diferencial: max |\u03a6-stability_LUMINA - \u03a6-stability_numpy| < 1e-6 (todas las condiciones).",
+    "C5": "Caracterizaci\u00f3n (sin compuerta): \u03a6-stability(\u03b8) vs predicci\u00f3n sin ruido; \u03b8 a partir del cual el aporte de 30 pts arrastrar\u00eda el SCT bajo 40.",
+    "escalation_rule": "Si en est\u00e1ndar el margen P5(estable)-P95(switch) es marginal o alg\u00fan criterio queda al l\u00edmite, se re-corre --full (M=500) como oficial."
+  },
+  "tier": "standard",
+  "T": 200,
+  "noises": [
+    0.05,
+    0.1,
+    0.2,
+    0.4
+  ],
+  "M": 200,
+  "conditions": [
+    [
+      "stable",
+      0.0
+    ],
+    [
+      "drift",
+      0.0
+    ],
+    [
+      "drift",
+      15.0
+    ],
+    [
+      "drift",
+      30.0
+    ],
+    [
+      "drift",
+      45.0
+    ],
+    [
+      "drift",
+      60.0
+    ],
+    [
+      "drift",
+      90.0
+    ],
+    [
+      "switch",
+      90.0
+    ]
+  ]
+}

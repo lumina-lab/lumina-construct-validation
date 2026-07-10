@@ -1,0 +1,66 @@
+{
+  "test_id": "V-R",
+  "timestamp_utc": "2026-06-30T01:10:06.445692Z",
+  "environment": {
+    "python": "3.13.7",
+    "platform": "macOS-15.7.7-x86_64-i386-64bit-Mach-O",
+    "packages": [
+      "matplotlib==3.10.6",
+      "numpy==1.26.4",
+      "pydantic==2.10.0",
+      "scipy==1.17.0"
+    ]
+  },
+  "freeze": {
+    "expected": "5722c01605282ea32834bf5055aa25cb74fea29680da26b61b60e7456c10cbcf",
+    "recomputed": "5722c01605282ea32834bf5055aa25cb74fea29680da26b61b60e7456c10cbcf",
+    "match": true,
+    "n_files": 27
+  },
+  "seeds": {
+    "base_seed": 20240601,
+    "rule": "SeedSequence([base_seed, n_idx, k_idx, rep]).generate_state(1)[0]"
+  },
+  "ground_truth": "r* = sqrt(1 - Kc/K) (anclaje); r_truephase = orden sobre fases verdaderas (operativo)",
+  "baseline": "r* anal\u00edtico; orden numpy sobre mismas fases de Hilbert; piso 1/sqrt(N)",
+  "results": {
+    "criteria": {
+      "C1a_trueness_|rLUMINA-rtruephase|_<0.02": {
+        "value": 3.064026268555694e-05,
+        "pass": true
+      },
+      "C1b_generador_rtruephase-rstar_by_N": {
+        "value": {
+          "50": 0.11534460785856418,
+          "100": 0.11689267192998498,
+          "300": 0.11688717255806068,
+          "1000": 0.1167287506302747
+        },
+        "pass": null,
+        "note": "caracterizaci\u00f3n finito-N+truncaci\u00f3n, no gate"
+      },
+      "C2_kendall_tau_>0.95": {
+        "value": 1.0,
+        "pass": true,
+        "p": 8.22063524662433e-19
+      },
+      "C3_LOD/Kc_in_[1.0,1.5]": {
+        "value": 1.1111111111111112,
+        "pass": true
+      },
+      "C4_beta_in_[0.4,0.6]": {
+        "value": 0.488528601394575,
+        "r2": 0.9997951093928146,
+        "pass": true
+      }
+    },
+    "max_icr_gap_numpy_vs_lumina": 0.0,
+    "floor_by_N": {
+      "50": 0.12384679839574243,
+      "100": 0.0880719333172419,
+      "300": 0.05241502978088966,
+      "1000": 0.028519445177384077
+    }
+  },
+  "verdict": "PASS"
+}

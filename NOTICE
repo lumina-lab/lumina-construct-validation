@@ -1,0 +1,89 @@
+LUMINA v2.2.1b · construct-validation — NOTICE
+==============================================
+
+Copyright (C) 2026 Alberto Isaid González Rentería.
+
+Este paquete de validación de constructo del motor LUMINA v2.2.1b se distribuye
+bajo la GNU Affero General Public License, versión 3 (AGPL-3.0-only). El texto
+completo y vinculante de la licencia está en el archivo LICENSE. En caso de
+cualquier discrepancia entre este archivo NOTICE y el archivo LICENSE, prevalece
+LICENSE.
+
+--------------------------------------------------------------------------
+1. TITULARIDAD Y AUTORÍA
+--------------------------------------------------------------------------
+
+Este paquete de validación de constructo es obra de autoría individual de
+Alberto Isaid González Rentería, en el marco del programa de investigación
+SYNERGOS. Los derechos de autor sobre este código y su evidencia nacieron con
+su creación y pertenecen a su autor; la presente licencia otorga permisos de
+uso bajo las condiciones de la AGPL-3.0, pero NO transfiere la titularidad ni
+los derechos morales del autor, que son inalienables conforme a la legislación
+aplicable.
+
+Atribución requerida: todo uso, copia, modificación o distribución debe
+conservar este aviso de autoría y el archivo LICENSE, conforme a la AGPL-3.0.
+
+--------------------------------------------------------------------------
+2. RESERVA DE DERECHOS DEL AUTOR (LICENCIAMIENTO DUAL)
+--------------------------------------------------------------------------
+
+La distribución bajo AGPL-3.0 no agota ni limita los derechos del autor como
+titular del copyright. El autor se reserva expresamente el derecho de ofrecer
+este mismo software y su evidencia bajo otros términos de licencia, incluyendo
+licencias comerciales o de otra naturaleza, a su entera discreción.
+
+En consecuencia: cualquier persona u organización que desee utilizar este
+material en condiciones distintas a las que impone la AGPL-3.0 —en particular,
+sin la obligación de la AGPL-3.0 de poner a disposición el código fuente de las
+versiones modificadas, incluido el uso a través de una red— debe obtener una
+licencia separada del autor. Para ello, contactar al titular de los derechos.
+
+Esta reserva es la base sobre la que el programa SYNERGOS prevé, a futuro y con
+la asesoría profesional correspondiente, una estructura de gobernanza de la
+propiedad intelectual y de licenciamiento (custodia sin fines de lucro y
+licenciamiento controlado). Mientras esa estructura no exista formalmente, el
+derecho de licenciamiento dual reside en el autor.
+
+--------------------------------------------------------------------------
+3. DECLARACIÓN DE INTENCIÓN ÉTICA (NO VINCULANTE)
+--------------------------------------------------------------------------
+
+La siguiente es una declaración de la intención con la que LUMINA fue creado.
+NO constituye una condición de la licencia AGPL-3.0 ni un término legal
+adicional, y no restringe los permisos que la AGPL-3.0 otorga. Se expresa como
+orientación de uso responsable que el autor pide honrar a la comunidad.
+
+LUMINA es un instrumento de observación: mide y describe la coordinación de las
+partes de un sistema; no predice, no controla y, en su forma actual, no
+interviene. Fue construido al servicio de comprender la salud de los sistemas,
+entendida como su capacidad de transformarse conservando su identidad y su
+margen de variación.
+
+De esa intención el autor deriva la petición de que LUMINA no se emplee:
+
+  - para producir daño deliberado a sistemas o personas, entendiendo por daño
+    la reducción forzada del margen de variación y de la capacidad de
+    reorganización propia de un sistema;
+  - para fines armamentísticos, ni en sistemas cuya finalidad sea dañar a
+    seres humanos.
+
+Esta declaración fija un rumbo ético que el programa SYNERGOS desarrollará
+formalmente en su madurez. Se presenta hoy con honestidad sobre su alcance: es
+una manifestación de principios, no una cláusula ejecutable. Quien use LUMINA
+queda invitado a hacerlo en coherencia con el espíritu aquí expresado.
+
+--------------------------------------------------------------------------
+4. AUSENCIA DE GARANTÍA
+--------------------------------------------------------------------------
+
+Este material se entrega "TAL CUAL", sin garantía de ningún tipo, en los
+términos establecidos por la AGPL-3.0. Es software de investigación: ha pasado
+verificación y validación de ingeniería (reproducibilidad, pruebas), pero NO ha
+sido sometido a validación científica a escala. Ver el README del proyecto para
+el alcance declarado de sus garantías.
+
+--------------------------------------------------------------------------
+Contacto del titular de los derechos: Alberto Isaid González Rentería
+Programa SYNERGOS · LUMINA framework
+--------------------------------------------------------------------------

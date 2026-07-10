@@ -1,0 +1,171 @@
+{
+  "test_id": "C-SCT",
+  "timestamp_utc": "2026-06-30T23:45:24.778511Z",
+  "environment": {
+    "python": "3.13.7",
+    "platform": "macOS-15.7.7-x86_64-i386-64bit-Mach-O",
+    "packages": [
+      "matplotlib==3.10.6",
+      "numpy==1.26.4",
+      "pydantic==2.10.0",
+      "scipy==1.17.0"
+    ]
+  },
+  "freeze": {
+    "expected": "5722c01605282ea32834bf5055aa25cb74fea29680da26b61b60e7456c10cbcf",
+    "recomputed": "5722c01605282ea32834bf5055aa25cb74fea29680da26b61b60e7456c10cbcf",
+    "match": true,
+    "n_files": 27
+  },
+  "seeds": {
+    "base_seed": 20240606,
+    "rule": "SeedSequence([base_seed, domain_idx, rep]).generate_state(1)[0]"
+  },
+  "ground_truth": "6 dominios de compatibilidad conocida (compatible + 4 degradaciones espec\u00edficas + severo)",
+  "baseline": "dominio compatible + 4 componentes por separado; or\u00e1culos numpy (\u03a6/SNR/estac.); invariante de suma",
+  "results": {
+    "criteria": {
+      "S1_compatible_pasa": {
+        "value": {
+          "mean_sct": 99.44727800000001,
+          "p5": 99.08468,
+          "abort_rate": 0.0
+        },
+        "pass": true
+      },
+      "S2_especificidad": {
+        "value": {
+          "deg_phi": {
+            "target": "phi",
+            "drop_target": 10.791470499999999,
+            "drops": {
+              "phi": 10.791470499999999,
+              "r": 2.1134939999999958,
+              "snr": 0.0,
+              "stat": 7.9625
+            },
+            "max_other": 7.9625,
+            "specific": true
+          },
+          "deg_r": {
+            "target": "r",
+            "drop_target": 13.222159999999999,
+            "drops": {
+              "phi": 2.7477865,
+              "r": 13.222159999999999,
+              "snr": 0.0,
+              "stat": 0.0
+            },
+            "max_other": 2.7477865,
+            "specific": true
+          },
+          "deg_snr": {
+            "target": "snr",
+            "drop_target": 17.5020125,
+            "drops": {
+              "phi": 3.142631999999999,
+              "r": 13.137595499999996,
+              "snr": 17.5020125,
+              "stat": 0.0
+            },
+            "max_other": 13.137595499999996,
+            "specific": true
+          },
+          "deg_stat": {
+            "target": "stat",
+            "drop_target": 20.0,
+            "drops": {
+              "phi": -0.0003640000000011412,
+              "r": 0.4519075000000008,
+              "snr": 0.0,
+              "stat": 20.0
+            },
+            "max_other": 0.4519075000000008,
+            "specific": true
+          }
+        },
+        "pass": true
+      },
+      "S3_compuerta_discrimina": {
+        "value": {
+          "p95_severo": 39.57328,
+          "p5_compatible": 99.08468,
+          "sev_abort_rate": 0.97,
+          "umbral": 40.0
+        },
+        "pass": true
+      },
+      "S4_oraculo": {
+        "value": {
+          "max_sum_gap": 1.4210854715202004e-14,
+          "gap_phi": 0.0,
+          "gap_snr": 0.0,
+          "gap_stat": 0.0,
+          "statsmodels_presente": true
+        },
+        "pass": true
+      },
+      "S4_caracterizacion_desborde": {
+        "value": {
+          "deg_snr_caida_snr": 17.5020125,
+          "deg_snr_caida_r": 13.137595499999996
+        },
+        "pass": null,
+        "note": "desborde inherente SNR\u2192r (caracterizaci\u00f3n)"
+      }
+    },
+    "domain_means": {
+      "compatible": {
+        "sct": 99.44727800000001,
+        "phi": 29.999259,
+        "r": 24.448019,
+        "snr": 25.0,
+        "stat": 20.0
+      },
+      "deg_phi": {
+        "sct": 78.5798135,
+        "phi": 19.2077885,
+        "r": 22.334525000000003,
+        "snr": 25.0,
+        "stat": 12.0375
+      },
+      "deg_r": {
+        "sct": 83.4773315,
+        "phi": 27.2514725,
+        "r": 11.225859,
+        "snr": 25.0,
+        "stat": 20.0
+      },
+      "deg_snr": {
+        "sct": 65.66503800000001,
+        "phi": 26.856627,
+        "r": 11.310423500000002,
+        "snr": 7.497987499999999,
+        "stat": 20.0
+      },
+      "deg_stat": {
+        "sct": 78.99573450000001,
+        "phi": 29.999623,
+        "r": 23.996111499999998,
+        "snr": 25.0,
+        "stat": 0.0
+      },
+      "severe": {
+        "sct": 35.075300500000004,
+        "phi": 8.9957165,
+        "r": 20.0357365,
+        "snr": 6.043847499999999,
+        "stat": 0.0
+      }
+    }
+  },
+  "verdict": "PASS",
+  "preregistered_criteria": {
+    "S1_compatible_pasa": "SCT(compatible) >= 40 con margen amplio (\u2248Excelente >=80) y la compuerta NO aborta ninguna r\u00e9plica compatible (P5(SCT) >= 40).",
+    "S2_especificidad": "Mini-MTMM: en cada brazo de degradaci\u00f3n, la CA\u00cdDA de su componente objetivo (vs compatible) es mayor que la de cualquier componente no-objetivo.",
+    "S3_compuerta_discrimina": "SCT(severo) < 40 (aborta) y SCT(compatible) >= 40 (pasa), con distribuciones disjuntas: P95(severo) < P5(compatible).",
+    "S4_oraculo": "Invariante de suma exacto (\u03a3componentes == SCT, gap < 1e-3) y re-derivaci\u00f3n independiente de \u03a6-stability/SNR/estacionariedad coincide < 1e-6 (esta \u00faltima si statsmodels ausente; si presente, se caracteriza). Predictibilidad de r: caracterizaci\u00f3n.",
+    "S4_caracterizacion": "Desborde inherente SNR\u2192r (un SNR muy bajo arrastra la estimaci\u00f3n de r) se reporta como caracterizaci\u00f3n, no como fallo."
+  },
+  "statsmodels_present": true
+}

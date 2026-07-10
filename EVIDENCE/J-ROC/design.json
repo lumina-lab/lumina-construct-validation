@@ -1,0 +1,49 @@
+{
+  "test_id": "J-ROC",
+  "family": "J (conjunta)",
+  "n_channels": 8,
+  "fs": 200.0,
+  "f0": 10.0,
+  "window_len": 256,
+  "arms": [
+    "transition",
+    "approach_stall",
+    "noise_induced",
+    "null"
+  ],
+  "positive_map": {
+    "transition": 1,
+    "approach_stall": 0,
+    "noise_induced": 0,
+    "null": 0
+  },
+  "physics": {
+    "rho_base": 0.86,
+    "phi_lo": 0.2,
+    "phi_hi": 0.82,
+    "phi_stall": 0.55,
+    "sigma0": 0.015,
+    "var_gain_trans": 3.5,
+    "var_gain_stall": 1.0,
+    "drift_trans": 0.1,
+    "drift_stall": 0.04,
+    "note": "CSD = AR(1) varianza-unitaria (\u03c6_w\u2191) \u00d7 envolvente de std creciente; ambas alertas (varianza y AR1) suben, como en la teor\u00eda de pliegue"
+  },
+  "base_seed": 20240607,
+  "seed_rule": "traj_seed = SeedSequence([base_seed, arm_idx, rep]).generate_state(1)[0]",
+  "ground_truth": "transici\u00f3n CSD (saddle-node) s\u00ed/no + instante del tip; 4 brazos por construcci\u00f3n",
+  "measurement": "por ventana: r=compute_icr\u2218extract_phases; \u03be=compute_xi(compute_phi,\u03c6_ref w0); cx=media SampEn; \u03c4_m=compute_tau_membrane(r_w,r_hist,\u03be_w,energy_ratio=1.0,cfg). EWS cl\u00e1sico = tendencia(varianza)+tendencia(AR1) del par\u00e1metro de orden numpy (or\u00e1culo).",
+  "preregistered_criteria": {
+    "auc_ensemble": "AUC del ensamble LUMINA con IC inferior (bootstrap) > 0.5.",
+    "H_ROC_1": "AUC(ensamble) \u2265 AUC(EWS cl\u00e1sico var+AR1) por prueba de DeLong (p<0.05) O lead-time mediano mayor con IC disjunto. Si el ensamble NO supera al EWS cl\u00e1sico, es HALLAZGO (F2), no fallo (cuantifica la implicaci\u00f3n de F2-001: \u03c4_m es ciego al AR1).",
+    "falsa_alarma": "Especificidad en el umbral de Youden \u2265 0.80 en el conjunto de controles (approach_stall + noise_induced + null).",
+    "oraculo": "El AR1 y la varianza del EWS cl\u00e1sico se recomputan por un 2\u00ba m\u00e9todo independiente (definici\u00f3n directa vs numpy) y deben coincidir; el instante cr\u00edtico detectado se contrasta con el tip verdadero del generador.",
+    "ensamble_regla": "Score de ensamble = suma de indicadores z-estandarizados (pooled) con PESOS IGUALES fijos, orientados por la direcci\u00f3n CSD te\u00f3rica conocida (sin usar etiquetas): \u2212tendencia(r), +tendencia(\u03c4_m), \u2212tendencia(\u03be), +tendencia(cx). Sin entrenamiento (evita inflar el AUC por sobreajuste).",
+    "positivo": "transition (CSD\u2192tip). Negativos: approach_stall, noise_induced, null.",
+    "limite": "No cubre transiciones sin CSD ni la generalizaci\u00f3n a sistemas reales; el banco es un colapso de sincron\u00eda (la complejidad/\u03bd puede resultar inerte: es esperable por \u03bd\u22a5r)."
+  },
+  "tier": "standard",
+  "W": 36,
+  "M": 100,
+  "roll_k": 10
+}

@@ -1,0 +1,36 @@
+{
+  "test_id": "J-SURROGATE",
+  "family": "J (conjunta)",
+  "n_channels": 8,
+  "fs": 200.0,
+  "f0": 10.0,
+  "fpr_families": [
+    "lin_indep",
+    "lin_coupled"
+  ],
+  "power_families": [
+    "kuramoto",
+    "logistic",
+    "csd"
+  ],
+  "base_seed": 20240609,
+  "seed_rule": "seed = SeedSequence([base_seed, family_idx, rep]).generate_state(1)[0]",
+  "ground_truth": "nulo lineal (sin no-linealidad) vs estructurado (no-lineal/fase). IAAFT preserva espectro+amplitudes por construcci\u00f3n (verificado por or\u00e1culo).",
+  "measurement": "por serie: r=compute_icr\u2218extract_phases; \u03be=frac. energ\u00eda sobre compute_phi; \u03bd=compute_complexity_multichannel; \u03c4_m=compute_tau_membrane terminal (trayectoria de ventanas). Surrogates IAAFT uni/multi por m\u00e9trica.",
+  "preregistered_criteria": {
+    "nulo": "Surrogate por m\u00e9trica seg\u00fan su dominio (ver CC-005): MULTIVARIADO de fase (Prichard-Theiler, preserva espectro cruzado) para las m\u00e9tricas CRUZADAS r, \u03be, \u03c4_m; IAAFT univariado (canal a canal, preserva amplitud+espectro por canal) para la m\u00e9trica INTRA-canal \u03bd. 199 surrogates/serie \u2192 resoluci\u00f3n de p = 1/200 = 0.005 (bilateral).",
+    "estadistico": "NIVEL propio del constructo, computado por el motor: r=compute_icr(serie); \u03be=fracci\u00f3n de energ\u00eda sobre el eje \u03c6 de LUMINA (\u2016\u03c6\u1d40X_c\u2016\u00b2/\u2016X_c\u2016\u00b2); \u03bd=media de SampEn por canal (compute_complexity_multichannel); \u03c4_m=\u03c4_m terminal sobre trayectoria de \u22655 ventanas. p bilateral por percentil del valor real en el ensamble surrogate (rank-based, correcci\u00f3n +1).",
+    "FPR": "Sobre nulos LINEALES (lin_indep + lin_coupled) la tasa de rechazo (p<0.05) debe estar CONTROLADA: IC de Wilson que incluye \u03b1=0.05, o l\u00edmite superior < 0.075. Rechazar el nulo lineal es HALLAZGO GRAVE. Gate primario de la prueba.",
+    "potencia": "Sobre estructurados, potencia = fracci\u00f3n de rechazos. \u03bd sobre 'logistic' (test can\u00f3nico de no-linealidad intra-canal) debe dar potencia ALTA (\u22650.80). r, \u03be y \u03c4_m bajo el nulo MULTIVARIADO se reportan como CARACTERIZACI\u00d3N: como el surrogate preserva el espectro cruzado, potencia baja = la estructura es lineal-espectral (esperado; el protocolo lo anticipa para r). \u03c4_m adem\u00e1s esperado bajo por F2-001/002/003.",
+    "oraculo": "2\u00ba c\u00f3mputo independiente por tipo de nulo. UNIVARIADO (\u03bd): verifica que preserva (a) periodograma (corr real vs surrogate \u22650.99) y (b) distribuci\u00f3n de amplitudes (|amp ordenada real\u2212surrogate|m\u00e1x <1e-6). MULTIVARIADO (r,\u03be,\u03c4_m): verifica que preserva (a) periodograma por canal (\u22650.99) y (b) el espectro CRUZADO / coherencia media entre canales (|\u0394coherencia|m\u00e1x <1e-3). Si el surrogate no preserva lo lineal que debe, el nulo es inv\u00e1lido.",
+    "veredicto": "PASS si el FPR est\u00e1 controlado para las 4 m\u00e9tricas en AMBOS nulos lineales Y la potencia de \u03bd sobre 'logistic' \u2265 0.80. Lo dem\u00e1s es caracterizaci\u00f3n. Un FPR descontrolado en ruido lineal \u21d2 FAIL (hallazgo grave).",
+    "limite": "IAAFT preserva el espectro; por eso r usa un surrogate multivariado distinto. No cubre no-estacionariedad fuerte dentro de la serie ni surrogates de mayor orden (bispectro). Todo sint\u00e9tico: no afirma nada sobre sistemas reales."
+  },
+  "tier": "standard",
+  "n_surr": 199,
+  "n_null_per_family": 500,
+  "n_struct_per_family": 200,
+  "T": 768,
+  "n_windows": 6,
+  "window_len": 128
+}

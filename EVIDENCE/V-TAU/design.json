@@ -1,0 +1,20 @@
+{
+  "test_id": "V-TAU",
+  "arms": [
+    "csd",
+    "ar1_only",
+    "null"
+  ],
+  "r_base": 0.5,
+  "mu_hi": 0.5,
+  "mu_lo": 0.02,
+  "sigma": 0.035,
+  "ews_window": 20,
+  "xi_const": 0.95,
+  "energy_const": 1.0,
+  "base_seed": 20240604,
+  "seed_rule": "SeedSequence([base_seed, arm_idx, rep]).generate_state(1)[0]",
+  "ground_truth": "acercamiento a pliegue (\u03bc\u21920): suben varianza y AR1; \u03c4_m s\u00f3lo ve C1 (volatilidad)",
+  "n_windows": 60,
+  "M": 200
+}
